@@ -38,8 +38,8 @@ def table2(r):
     c, audit, august = r["checks"], "December 2026, results known", "August 2026, results known"
     labels = (
         ("conference_added", "Conference papers added", "Planned"),
-        ("reference_only_low", "Vendor only in the reference list counted as its test: one article", "Planned; article found in December 2026"),
-        ("reference_only_high", "The same: all three articles", "Planned; articles found in December 2026"),
+        ("reference_only_low", "Vendor only in the reference list counted as its test: one article", audit),
+        ("reference_only_high", "The same: all three articles", audit),
         ("abstracts_out", "Works whose retrieved text is only an abstract left out", "Before coding"),
         ("narrow_flags", "Flags only where the work names the vendor", "After coding began"),
         ("first_round_both", "Works flagged in the first round, before the rules changed: by both coders", audit),
