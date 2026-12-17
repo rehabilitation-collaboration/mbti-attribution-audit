@@ -1,0 +1,7 @@
+{
+ "checked_on": "2026-12-17",
+ "source": "https://api.openalex.org/works",
+ "filter": "title_and_abstract.search:MBTI OR \"Myers-Briggs\" OR \"Myers Briggs\",from_publication_date:2015-01-01",
+ "works": 3185,
+ "with_full_text": 1457
+}

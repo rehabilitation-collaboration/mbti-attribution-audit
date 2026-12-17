@@ -31,7 +31,7 @@ def table1(r):
              ("c", "Another instrument, or one not identifiable"))
     rows = [[label, "%d" % m[c]["k"], "%.1f%% (%.1f-%.1f)" % tuple(100 * m[c][x] for x in ("p", "lo", "hi")), m[c]["c1"]]
             for c, label in names]
-    return table(["Instrument administered", "Works", "Share (95% CI)", "Treats it as the MBTI (flag C1)"], rows)
+    return table(["Instrument administered", "Works", "Share (95% CI)", "Named as the MBTI (flag C1)"], rows)
 
 
 def table2(r):

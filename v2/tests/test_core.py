@@ -52,6 +52,17 @@ def test_an_unsettled_flag_stops_the_count():
     raise AssertionError("a blank flag was counted")
 
 
+def test_a_work_listed_twice_stops_the_count():
+    rows, log = run.read("data/classification.csv"), run.read("data/fulltext_log.csv")
+    run.check_works(rows, log)
+    for broken in ((rows + rows[:1], log), (rows, log + log[:1]), (rows[1:], log)):
+        try:
+            run.check_works(*broken)
+        except ValueError:
+            continue
+        raise AssertionError("a broken list of works was counted")
+
+
 def test_a_changed_code_changes_the_count():
     rows = run.read("data/classification.csv")
     before = run.instrument(rows)["k"]

@@ -1,7 +1,8 @@
 """Recount the corrected version's numbers from the published data of the first version.
 
-Reads data/*.csv and data/query_log.json (unchanged since the first version) and v2/audit_lists.tsv (works the
-December 2026 audit singled out, with the reason for each). No work was added, recoded or ruled on again.
+Reads data/*.csv and data/query_log.json (unchanged since the first version), v2/audit_lists.tsv (works the
+December 2026 audit singled out, with the reason for each) and v2/index_check.json (how many of the works that name
+the MBTI have searchable full text in OpenAlex). No work was added, recoded or ruled on again.
 Writes v2/results/results.json with unrounded values. Standard library only.
 
 Usage (from the repository root): python -I v2/run.py
@@ -62,6 +63,16 @@ def rulings():
     return [line.split(",", 3) for line in lines if line.strip()]
 
 
+def check_works(rows, log):
+    """Each work must appear once, and the coded works must be those whose text was retrieved with a word form."""
+    for name, table in (("classification.csv", rows), ("fulltext_log.csv", log)):
+        twice = [k for k, n in Counter(r["key"] for r in table).items() if n > 1]
+        if twice:
+            raise ValueError("%s lists works more than once: %s" % (name, twice[:3]))
+    if {r["key"] for r in rows} != {r["key"] for r in log if r["status"] == "ok"}:
+        raise ValueError("the coded works are not the works retrieved with a word form")
+
+
 def audit_lists(rows):
     lists = {}
     for x in read("v2/audit_lists.tsv", "\t"):
@@ -120,6 +131,10 @@ def main_table(rows):
                      "states_distinction": sum(yes(r, "states_distinction_final") for r in w)}
     out["c_sublabels"] = dict(Counter(r["instrument_sublabel"] or "none" for r in m if r["instrument_final"] == "c"))
     out["a_named_mbti"] = {"k": out["a"]["c1"], "n": out["a"]["k"], "p": out["a"]["c1"] / out["a"]["k"]}
+    rest = [r for r in m if r["instrument_final"] == "a" and not yes(r, "c1_final")]
+    out["a_not_c1"] = {"n": len(rest), "c2": sum(yes(r, "c2_final") for r in rest),
+                       "c3_only": sum(yes(r, "c3_final") and not yes(r, "c2_final") for r in rest),
+                       "none": sum(yes(r, "c0_final") for r in rest)}
     out["since_2022"] = sum(years[r["key"]] >= 2022 for r in m)
     return out
 
@@ -179,6 +194,12 @@ def combined(rows, log, lists):
     return {"combinations": len(got), "low": low, "high": high, "at_or_under_half": sum(s["p"] <= 0.5 for s in got)}
 
 
+def single_range(found):
+    """Lowest and highest share of the vendor's test when one check is applied at a time (unretrieved works aside)."""
+    ps = [c["m1"]["p"] for name, c in found.items() if "m1" in c and not name.startswith("unretrieved")]
+    return {"low": min(ps), "high": max(ps)}
+
+
 def conduct(rows, log):
     """Counts behind the statements on how the study was done."""
     ruled = rulings()
@@ -224,8 +245,12 @@ def quotations(rows, ruled):
 
 def build():
     rows, log = read("data/classification.csv"), read("data/fulltext_log.csv")
+    check_works(rows, log)
     lists = audit_lists(rows)
-    return {"flow": flow(log), "main": main_table(rows), "all": all_works(rows, lists), "checks": checks(rows, log, lists),
+    found = checks(rows, log, lists)
+    return {"flow": flow(log), "main": main_table(rows), "all": all_works(rows, lists), "checks": found,
+            "single_range": single_range(found),
+            "index": json.loads((ROOT / "v2/index_check.json").read_text(encoding="utf-8")),
             "combined": combined(rows, log, lists), "conduct": conduct(rows, log),
             "audit_lists": {k: len(v) for k, v in lists.items()}}
 

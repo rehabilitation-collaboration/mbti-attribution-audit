@@ -286,6 +286,13 @@
   "too_short": 6,
   "works": 99
  },
+ "index": {
+  "checked_on": "2026-12-17",
+  "filter": "title_and_abstract.search:MBTI OR \"Myers-Briggs\" OR \"Myers Briggs\",from_publication_date:2015-01-01",
+  "source": "https://api.openalex.org/works",
+  "with_full_text": 1457,
+  "works": 3185
+ },
  "main": {
   "a": {
    "c1": 13,
@@ -302,6 +309,12 @@
    "k": 13,
    "n": 17,
    "p": 0.7647058823529411
+  },
+  "a_not_c1": {
+   "c2": 2,
+   "c3_only": 1,
+   "n": 4,
+   "none": 1
   },
   "b": {
    "c1": 0,
@@ -333,5 +346,9 @@
    "none": 2
   },
   "since_2022": 20
+ },
+ "single_range": {
+  "high": 0.7407407407407407,
+  "low": 0.5555555555555556
  }
 }
