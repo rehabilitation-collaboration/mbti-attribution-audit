@@ -1,0 +1,4 @@
+# Versions that ran the recount and built the paper (Python 3.14.3); v2/run.py needs only the standard library
+matplotlib==3.10.8
+markdown==3.10.2
+weasyprint==68.1
