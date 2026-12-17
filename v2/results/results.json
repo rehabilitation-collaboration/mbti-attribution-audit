@@ -1,0 +1,440 @@
+{
+ "all": {
+  "abstract_only": 4,
+  "any_flag": {
+   "hi": 0.8181145610743403,
+   "k": 44,
+   "lo": 0.5982856941182984,
+   "n": 61,
+   "p": 0.7213114754098361
+  },
+  "c2_from_jung_only": 6,
+  "flags": {
+   "c1": 37,
+   "c2": 24,
+   "c3": 15,
+   "r1": 28,
+   "r2": 21,
+   "r3": 3,
+   "r4": 2,
+   "r5": 4,
+   "r6": 8,
+   "r7": 6
+  },
+  "gate": {
+   "E1": 34,
+   "E2": 13,
+   "E3": 6,
+   "E4": 8
+  },
+  "instrument": {
+   "a": 22,
+   "b": 1,
+   "c": 11
+  },
+  "psychometrics": {
+   "hi": 0.11189490419495614,
+   "k": 2,
+   "lo": 0.009037890398362391,
+   "n": 61,
+   "p": 0.03278688524590164
+  },
+  "psychometrics_first_round": {
+   "both": 5,
+   "either": 7
+  }
+ },
+ "audit_lists": {
+  "answer_supplied": 2,
+  "content_only_c1": 9,
+  "content_only_c2": 1,
+  "flag_answer_supplied": 3,
+  "jung_only_c2": 6,
+  "off_vendor_site": 3,
+  "reference_list_also_cited": 2,
+  "reference_list_only": 3,
+  "same_study": 2,
+  "unnamed_lists_vendor_page": 3,
+  "vendor_not_named": 6
+ },
+ "checks": {
+  "abstracts_out": {
+   "m1": {
+    "hi": 0.7757140556428721,
+    "k": 16,
+    "lo": 0.4253485008511553,
+    "n": 26,
+    "p": 0.6153846153846154
+   },
+   "m2": {
+    "hi": 0.8335421340202692,
+    "k": 42,
+    "lo": 0.6102342073651618,
+    "n": 57,
+    "p": 0.7368421052631579
+   }
+  },
+  "conference_added": {
+   "m1": {
+    "hi": 0.7812607919389929,
+    "k": 19,
+    "lo": 0.4551356365479487,
+    "n": 30,
+    "p": 0.6333333333333333
+   }
+  },
+  "content_only_out": {
+   "m2": {
+    "hi": 0.7046466256817463,
+    "k": 36,
+    "lo": 0.4649979227300693,
+    "n": 61,
+    "p": 0.5901639344262295
+   }
+  },
+  "first_round_both": {
+   "m2": {
+    "hi": 0.7625249103965454,
+    "k": 40,
+    "lo": 0.5304974914056818,
+    "n": 61,
+    "p": 0.6557377049180327
+   }
+  },
+  "first_round_either": {
+   "m2": {
+    "hi": 0.8316121363763852,
+    "k": 45,
+    "lo": 0.6156325821638563,
+    "n": 61,
+    "p": 0.7377049180327869
+   }
+  },
+  "narrow_flags": {
+   "m2": {
+    "hi": 0.8044498124172395,
+    "k": 43,
+    "lo": 0.5811059794277964,
+    "n": 61,
+    "p": 0.7049180327868853
+   }
+  },
+  "off_site_not_a": {
+   "m1": {
+    "hi": 0.6925677302378153,
+    "k": 14,
+    "lo": 0.3398561575495229,
+    "n": 27,
+    "p": 0.5185185185185185
+   }
+  },
+  "reference_only_high": {
+   "m1": {
+    "hi": 0.8682962543809281,
+    "k": 20,
+    "lo": 0.5532142868544692,
+    "n": 27,
+    "p": 0.7407407407407407
+   }
+  },
+  "reference_only_low": {
+   "m1": {
+    "hi": 0.8135673850128435,
+    "k": 18,
+    "lo": 0.47824760507320074,
+    "n": 27,
+    "p": 0.6666666666666666
+   }
+  },
+  "refused_403_out": {
+   "m1": {
+    "hi": 0.7975211922554178,
+    "k": 16,
+    "lo": 0.44518497748164865,
+    "n": 25,
+    "p": 0.64
+   },
+   "m2": {
+    "hi": 0.8046744992518191,
+    "k": 40,
+    "lo": 0.5733571989653998,
+    "n": 57,
+    "p": 0.7017543859649122
+   }
+  },
+  "refused_any_out": {
+   "m1": {
+    "hi": 0.8202780967270225,
+    "k": 16,
+    "lo": 0.4670631683813174,
+    "n": 24,
+    "p": 0.6666666666666666
+   },
+   "m2": {
+    "hi": 0.8122880644604047,
+    "k": 39,
+    "lo": 0.5785927950724501,
+    "n": 55,
+    "p": 0.7090909090909091
+   }
+  },
+  "same_study_once": {
+   "m2": {
+    "hi": 0.8149317157156729,
+    "k": 43,
+    "lo": 0.5923271483560882,
+    "n": 60,
+    "p": 0.7166666666666667
+   }
+  },
+  "supplied_out": {
+   "m1": {
+    "hi": 0.7659669762225203,
+    "k": 15,
+    "lo": 0.40739457358967,
+    "n": 25,
+    "p": 0.6
+   },
+   "m2": {
+    "hi": 0.808218172090378,
+    "k": 41,
+    "lo": 0.5798709910321587,
+    "n": 58,
+    "p": 0.7068965517241379
+   }
+  },
+  "unretrieved_all_a": {
+   "m1": {
+    "hi": 0.8617499726190967,
+    "k": 31,
+    "lo": 0.6065666377742431,
+    "n": 41,
+    "p": 0.7560975609756098
+   }
+  },
+  "unretrieved_none_a": {
+   "m1": {
+    "hi": 0.5663289686596986,
+    "k": 17,
+    "lo": 0.27756549454252133,
+    "n": 41,
+    "p": 0.4146341463414634
+   }
+  },
+  "vendor_not_named_out": {
+   "m1": {
+    "hi": 0.8279480969309202,
+    "k": 17,
+    "lo": 0.48410269273102247,
+    "n": 25,
+    "p": 0.68
+   },
+   "m2": {
+    "hi": 0.8705397595887698,
+    "k": 43,
+    "lo": 0.6562996597815998,
+    "n": 55,
+    "p": 0.7818181818181819
+   }
+  }
+ },
+ "conduct": {
+  "codes": {
+   "kinds": {
+    "abstract": {
+     "not_quoted": 4,
+     "quoted": 0,
+     "set": 4
+    },
+    "c1": {
+     "not_quoted": 0,
+     "quoted": 37,
+     "set": 37
+    },
+    "c2": {
+     "not_quoted": 4,
+     "quoted": 20,
+     "set": 24
+    },
+    "c3": {
+     "not_quoted": 3,
+     "quoted": 12,
+     "set": 15
+    },
+    "instrument": {
+     "not_quoted": 0,
+     "quoted": 34,
+     "set": 34
+    },
+    "other_vendor_uses": {
+     "not_quoted": 70,
+     "quoted": 0,
+     "set": 70
+    },
+    "r4": {
+     "not_quoted": 0,
+     "quoted": 2,
+     "set": 2
+    },
+    "source": {
+     "not_quoted": 1,
+     "quoted": 60,
+     "set": 61
+    },
+    "states_distinction": {
+     "not_quoted": 1,
+     "quoted": 6,
+     "set": 7
+    }
+   },
+   "not_quoted": 83,
+   "quoted": 171,
+   "set": 254
+  },
+  "kappa": {
+   "c0": 1.0,
+   "c1": 0.965399886557005,
+   "c2": 0.8584686774941996,
+   "c3": 0.8578088578088576,
+   "gate": 0.973489787049109,
+   "instrument": 1.0,
+   "r1": 0.9670804101457097,
+   "r2": 0.8519417475728156,
+   "r3": 0.8486352357320097,
+   "r4": 0.7918088737201362,
+   "r5": 0.8486352357320097,
+   "r6": 0.7959866220735784,
+   "r7": 1.0,
+   "states_distinction": 0.9139633286318758,
+   "text_is_abstract": 1.0,
+   "third_party_conflation": 0.3146067415730337
+  },
+  "kappa_first_round": {
+   "c1": 0.6681175190424374,
+   "c2": 0.5216936748562466,
+   "c3": 0.6922300706357215
+  },
+  "kappa_instrument_n": 34,
+  "read_unchanged": 35,
+  "refused_403": 4,
+  "refused_404": 2,
+  "ruled": 31,
+  "ruled_narrow": 8,
+  "short_reasons": 22,
+  "split_items": 37,
+  "split_not_ruled": 6,
+  "third_party": {
+   "both": 1,
+   "either": 5
+  },
+  "uncertain": 53,
+  "uncertain_ruled": 18
+ },
+ "flow": {
+  "coded": 61,
+  "europepmc_frame": 166,
+  "fetch_failed": 17,
+  "journal_articles": 58,
+  "journal_coded": 42,
+  "journal_no_word_form": 2,
+  "journal_not_retrieved": 14,
+  "no_url": 12,
+  "no_word_form": 3,
+  "not_retrieved": 35,
+  "openalex_frame": 3105,
+  "other_venues": 41,
+  "other_venues_coded": 19,
+  "records": 118,
+  "retrieved": 64,
+  "too_short": 6,
+  "works": 99
+ },
+ "index": {
+  "checked_on": "2026-12-17",
+  "filter": "title_and_abstract.search:MBTI OR \"Myers-Briggs\" OR \"Myers Briggs\",from_publication_date:2015-01-01",
+  "filter_full_text": "title_and_abstract.search:MBTI OR \"Myers-Briggs\" OR \"Myers Briggs\",from_publication_date:2015-01-01,has_fulltext:true",
+  "source": "https://api.openalex.org/works",
+  "with_full_text": 1457,
+  "works": 3185
+ },
+ "main": {
+  "a": {
+   "c1": 13,
+   "c2": 10,
+   "c3": 7,
+   "hi": 0.784674870390344,
+   "k": 17,
+   "lo": 0.4422923441210239,
+   "n": 27,
+   "p": 0.6296296296296297
+  },
+  "a_content_only_c1": 1,
+  "a_difference_noted": {
+   "also_c1": 2,
+   "n": 3
+  },
+  "a_first_round_c1": {
+   "both": 13,
+   "either": 16
+  },
+  "a_named_mbti": {
+   "hi": 0.9044495567791988,
+   "k": 13,
+   "lo": 0.5273820188043501,
+   "n": 17,
+   "p": 0.7647058823529411
+  },
+  "a_not_c1": {
+   "c2": 2,
+   "c3_only": 1,
+   "n": 4,
+   "none": 1
+  },
+  "abstracts": 1,
+  "b": {
+   "c1": 0,
+   "c2": 0,
+   "c3": 0,
+   "hi": 0.18283465933575843,
+   "k": 1,
+   "lo": 0.006568145980785103,
+   "n": 27,
+   "p": 0.037037037037037035
+  },
+  "c": {
+   "c1": 4,
+   "c2": 2,
+   "c3": 1,
+   "hi": 0.5217523949267991,
+   "k": 9,
+   "lo": 0.18643261498715644,
+   "n": 27,
+   "p": 0.3333333333333333
+  },
+  "c_sublabels": {
+   "c-authormade": 1,
+   "c-online": 1,
+   "c-translated": 1,
+   "c-unnamed": 4,
+   "none": 2
+  },
+  "first_year": 2017,
+  "last_year": 2026,
+  "since_2022": 20,
+  "unnamed_vendor_in_references": 3,
+  "vendor_not_named": 2
+ },
+ "sessions": {
+  "checked_on": "2026-12-17",
+  "first_round_runs_of_claude_sonnet_5_traced": 60,
+  "last_round_runs_that_opened_own_codes_of_another_work": 1,
+  "minutes_from_the_tally_of_instrument_codes_to_the_first_amendment": 26,
+  "of_these_opened_its_own_coding_file_of_another_work": 27,
+  "source": "session records of 19 and 20 August 2026, which are not published",
+  "works_whose_repeated_runs_gave_different_answers": 3
+ },
+ "single_range": {
+  "high": 0.7407407407407407,
+  "low": 0.5185185185185185
+ }
+}

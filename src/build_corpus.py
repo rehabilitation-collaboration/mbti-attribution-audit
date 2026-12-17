@@ -33,7 +33,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-MAILTO = "shirai@reha3.jp"
+MAILTO = "rehabilitation.collaboration@gmail.com"
 OPENALEX = "https://api.openalex.org/works"
 EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 FROM_DATE = "2015-01-01"
