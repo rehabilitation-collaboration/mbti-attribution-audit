@@ -21,6 +21,7 @@ INSERT = re.compile(r"^\[\[(Table|Figure) (\d+): (.+?)\]\]$", re.M)
 
 FORMATS = {
     "n": lambda v: f"{int(v):,}",
+    "y": lambda v: str(int(v)),  # a year
     "r2": lambda v: f"{v:.2f}",
     "pct1": lambda v: f"{100 * v:.1f}",
 }

@@ -33,7 +33,7 @@ python -I v2/paper/build.py
 | `data/adjudications.csv`, `data/discharged.csv` | the author's 31 rulings, and the 35 uncertain works left unchanged |
 | `data/agreement.csv` | agreement between the coders |
 | `data/corpus.csv`, `data/query_log.json`, `data/fulltext_log.csv` | records found, searches, and where each text was retrieved |
-| `data/gap_check.json` | the three searches for earlier audits of this question |
+| `data/gap_check.json` | three searches on earlier work; one of them is on this question |
 | `data/coding_protocol.md`, `data/coder_brief*.md` | the protocol with its change log, and the instructions to the coders |
 | `src/`, `tests/`, `figures/`, `output/`, `manuscript.md` | scripts, tests, figures and text of the first version |
 | `provenance/` | address, date and checksum of third-party documents that are not redistributed |
@@ -50,6 +50,11 @@ first version, except that the contact address in `src/build_corpus.py` and
   works were never retrieved.
 - The protocol's change log says that C2 covers a quarter of the coded works. It covers 24
   of 61 (39%).
+- The change log calls the extension of C1 to the vendor's content the one amendment that raised a
+  rate. The same amendment also opened the list of words for C3 and let a flag rest on several
+  sentences.
+- Section 9 of the protocol says that each coder received only the protocol and the full text. In
+  the first round, claude-sonnet-5 opened its own codes of another work in 27 of 60 runs.
 - The entries of 20 and 22 August 2026 in the protocol's change log say that the distribution of
   instrument codes had not been computed. A model had tallied it on 19 August 2026.
 - The searches used four word forms: `16personalities`, `16 Personalities`,

@@ -29,23 +29,24 @@ def test_main_figures_equal_the_first_version():
     a = first["m1"]["distribution"]["a"]
     assert (a["k"], a["n"]) == (now["main"]["a"]["k"], now["main"]["a"]["n"]) and close(a["ci_low"], now["main"]["a"]["lo"])
     flag = first["m2"]["any_conflation"]
-    assert (flag["k"], flag["n"]) == (now["all"]["first_version_flags"]["k"], now["all"]["first_version_flags"]["n"])
+    assert (flag["k"], flag["n"]) == (now["all"]["any_flag"]["k"], now["all"]["any_flag"]["n"])
     for arm, key in (("S1", "conference_added"), ("S6", "abstracts_out")):
         b = first["sensitivity"][arm]["m1"]["distribution"]["a"]
         assert (b["k"], b["n"]) == (now["checks"][key]["m1"]["k"], now["checks"][key]["m1"]["n"]), arm
 
 
-def test_the_defined_flags_leave_out_the_widened_ones():
-    got = run.build()["all"]
-    assert (got["plain"]["k"], got["plain"]["n"]) == (37, 61)
-    assert got["plain_flags"] == {"c1": 29, "c2": 17, "c3": 15}
+def test_listed_flags_were_set_in_the_published_table():
     rows = run.read("data/classification.csv")
-    lists = run.audit_lists(rows)
-    widened = {"c1": lists["content_only_c1"], "c2": lists["jung_only_c2"]}
-    for flag, keys in widened.items():
-        for r in rows:
-            if r["key"] in keys:
-                assert run.yes(r, flag + "_final") and not run.plain_flags(r, lists)[flag], (flag, r["key"])
+    lists, by = run.audit_lists(rows), {r["key"]: r for r in rows}
+    for name, flag in (("content_only_c1", "c1"), ("content_only_c2", "c2"), ("jung_only_c2", "c2")):
+        assert lists[name] and all(run.yes(by[k], flag + "_final") for k in lists[name]), name
+
+
+def test_first_round_agreement_equals_the_value_in_the_change_log():
+    got = run.first_round(run.read("data/classification.csv"))
+    log = (run.ROOT / "data/coding_protocol.md").read_text(encoding="utf-8")
+    assert "C2 at %.2f is" % got["kappa"]["c2"] in log, got["kappa"]
+    assert got["both"]["k"] <= got["either"]["k"]
 
 
 def test_agreement_equals_the_first_version_apart_from_rounding():
@@ -59,7 +60,7 @@ def test_an_unsettled_flag_stops_the_count():
     rows = run.read("data/classification.csv")
     rows[0]["c1_final"] = ""
     try:
-        run.any_flag(rows, run.audit_lists(rows))
+        run.any_flag(rows)
     except ValueError:
         return
     raise AssertionError("a blank flag was counted")

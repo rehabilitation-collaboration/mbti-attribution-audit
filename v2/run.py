@@ -1,8 +1,10 @@
 """Recount the corrected version's numbers from the published data of the first version.
 
-Reads data/*.csv and data/query_log.json (unchanged since the first version), v2/audit_lists.tsv (works the
-December 2026 audit singled out, with the reason for each) and v2/index_check.json (how many of the works that name
-the MBTI have searchable full text in OpenAlex). No work was added, recoded or ruled on again.
+Reads data/*.csv and data/query_log.json (unchanged since the first version), v2/first_round.csv (the flags of the
+first round of coding, from commit dff6394 of this repository), v2/audit_lists.tsv (works the December 2026 audit
+singled out, with the reason for each), v2/index_check.json (how many of the works that name the MBTI have searchable
+full text in OpenAlex) and v2/session_checks.json (counts from session records that are not published). No work was
+added, recoded or ruled on again; the main counts use the published codes only.
 Writes v2/results/results.json with unrounded values. Standard library only.
 
 Usage (from the repository root): python -I v2/run.py
@@ -94,23 +96,23 @@ def instrument(rows, drop=(), to_a=(), not_a=(), venues=(MAIN,)):
     return share(sum((r["instrument_final"] == "a" or r["key"] in to_a) and r["key"] not in not_a for r in m), len(m))
 
 
-def plain_flags(row, lists, prefix=""):
-    """C1-C3 as the paper defines them. The published codes also set C1 where only the vendor's content is placed
-    under the MBTI's name, and C2 where a work that named the two as one traces the MBTI to Jung alone."""
-    return {"c1": yes(row, prefix + "c1_final") and row["key"] not in lists["content_only_c1"],
-            "c2": yes(row, prefix + "c2_final") and row["key"] not in lists["jung_only_c2"],
-            "c3": yes(row, prefix + "c3_final")}
-
-
-def any_flag(rows, lists, drop=(), prefix=""):
-    """The share of coded works with at least one of C1-C3 as the paper defines them."""
+def any_flag(rows, drop=(), not_c1=(), not_c2=(), prefix=""):
+    """The share of coded works with at least one of C1-C3."""
     m = [r for r in rows if r["key"] not in drop]
-    return share(sum(any(plain_flags(r, lists, prefix).values()) for r in m), len(m))
+    k = sum((yes(r, prefix + "c1_final") and r["key"] not in not_c1) or (yes(r, prefix + "c2_final") and r["key"] not in not_c2)
+            or yes(r, prefix + "c3_final") for r in m)
+    return share(k, len(m))
 
 
-def first_version_flags(rows):
-    """The same share with the published codes, as the first version counted it."""
-    return share(sum(any(yes(r, f + "_final") for f in C_FLAGS) for r in rows), len(rows))
+def first_round(rows):
+    """Flags of the first round, before the rules were amended: works flagged by both coders or by either, and kappa."""
+    old = read("v2/first_round.csv")
+    if sorted(r["key"] for r in old) != sorted(r["key"] for r in rows):
+        raise ValueError("first_round.csv and classification.csv list different works")
+    one, two = ([any(yes(r, f + c) for f in C_FLAGS) for r in old] for c in ("_c1", "_c2"))
+    return {"both": share(sum(a and b for a, b in zip(one, two)), len(old)),
+            "either": share(sum(a or b for a, b in zip(one, two)), len(old)),
+            "kappa": {f: kappa([r[f + "_c1"] for r in old], [r[f + "_c2"] for r in old]) for f in C_FLAGS}}
 
 
 def flow(log):
@@ -122,7 +124,7 @@ def flow(log):
             **{s: status[s] for s in lost}, "retrieved": status["ok"] + status["no_word_form"],
             "no_word_form": status["no_word_form"], "coded": status["ok"],
             "journal_articles": sum(ja.values()), "journal_not_retrieved": sum(ja[s] for s in lost),
-            "journal_coded": ja["ok"], "other_venues": len(log) - sum(ja.values()),
+            "journal_no_word_form": ja["no_word_form"], "journal_coded": ja["ok"], "other_venues": len(log) - sum(ja.values()),
             "other_venues_coded": status["ok"] - ja["ok"]}
 
 
@@ -137,18 +139,22 @@ def main_table(rows, lists):
     out, years = {}, year_of()
     for code in "abc":
         w = [r for r in m if r["instrument_final"] == code]
-        out[code] = {**share(len(w), len(m)), **{f: sum(plain_flags(r, lists)[f] for r in w) for f in C_FLAGS}}
+        out[code] = {**share(len(w), len(m)), **{f: sum(yes(r, f + "_final") for r in w) for f in C_FLAGS}}
     out["c_sublabels"] = dict(Counter(r["instrument_sublabel"] or "none" for r in m if r["instrument_final"] == "c"))
+    out["unnamed_vendor_in_references"] = sum(r["instrument_sublabel"] == "c-unnamed" and r["key"] in lists["reference_list_only"] for r in m)
     out["a_named_mbti"] = share(out["a"]["c1"], out["a"]["k"])
-    in_a = [(r, plain_flags(r, lists)) for r in m if r["instrument_final"] == "a"]
-    rest = [f for _, f in in_a if not f["c1"]]
-    out["a_not_c1"] = {"n": len(rest), "c2": sum(f["c2"] for f in rest), "c3_only": sum(f["c3"] and not f["c2"] for f in rest),
-                       "none": sum(not any(f.values()) for f in rest)}
-    noted = [f["c1"] for r, f in in_a if yes(r, "states_distinction_final")]
-    out["a_difference_noted"] = {"n": len(noted), "also_c1": sum(noted)}
-    out["since_2022"] = sum(years[r["key"]] >= 2022 for r in m)
-    out["abstracts"] = sum(yes(r, "text_is_abstract") for r in m)
-    out["vendor_not_named"] = sum(r["key"] in lists["vendor_not_named"] for r in m)
+    in_a = [r for r in m if r["instrument_final"] == "a"]
+    out["a_content_only_c1"] = sum(r["key"] in lists["content_only_c1"] for r in in_a)
+    rest = [r for r in in_a if not yes(r, "c1_final")]
+    out["a_not_c1"] = {"n": len(rest), "c2": sum(yes(r, "c2_final") for r in rest),
+                       "c3_only": sum(yes(r, "c3_final") and not yes(r, "c2_final") for r in rest),
+                       "none": sum(yes(r, "c0_final") for r in rest)}
+    noted = [r for r in in_a if yes(r, "states_distinction_final")]
+    out["a_difference_noted"] = {"n": len(noted), "also_c1": sum(yes(r, "c1_final") for r in noted)}
+    when = [years[r["key"]] for r in m]
+    out.update(first_year=min(when), last_year=max(when), since_2022=sum(y >= 2022 for y in when),
+               abstracts=sum(yes(r, "text_is_abstract") for r in m),
+               vendor_not_named=sum(r["key"] in lists["vendor_not_named"] for r in m))
     return out
 
 
@@ -161,13 +167,11 @@ def year_of():
 
 
 def all_works(rows, lists):
-    plain = [plain_flags(r, lists) for r in rows]
     return {"gate": dict(Counter(r["e_final"] for r in rows)),
             "instrument": dict(Counter(r["instrument_final"] for r in rows if r["e_final"] == "E1")),
-            "plain": any_flag(rows, lists), "plain_flags": {f: sum(p[f] for p in plain) for f in C_FLAGS},
-            "first_version_flags": first_version_flags(rows),
-            "published_codes": {f: sum(yes(r, f + "_final") for r in rows) for f in R_FLAGS + C_FLAGS},
-            "psychometrics": share(sum(yes(r, "r4_final") for r in rows), len(rows))}
+            "any_flag": any_flag(rows), "flags": {f: sum(yes(r, f + "_final") for r in rows) for f in R_FLAGS + C_FLAGS},
+            "psychometrics": share(sum(yes(r, "r4_final") for r in rows), len(rows)),
+            "c2_from_jung_only": len(lists["jung_only_c2"])}
 
 
 def checks(rows, log, lists):
@@ -176,19 +180,23 @@ def checks(rows, log, lists):
     abstracts = {r["key"] for r in rows if yes(r, "text_is_abstract")}
     chapter = {r["key"] for r in rows if r["key"] in lists["same_study"] and r["work_venue_class"] == "book_chapter"}
     missing = flow(log)["journal_not_retrieved"]
+    before = first_round(rows)
     a, n = instrument(rows)["k"], instrument(rows)["n"]
     return {
         "conference_added": {"m1": instrument(rows, venues=(MAIN,) + CONFERENCE)},
         "reference_only_low": {"m1": instrument(rows, to_a=lists["reference_list_only"] - lists["reference_list_also_cited"])},
         "reference_only_high": {"m1": instrument(rows, to_a=lists["reference_list_only"])},
-        "abstracts_out": {"m1": instrument(rows, abstracts), "m2": any_flag(rows, lists, abstracts)},
-        "narrow_flags": {"m2": any_flag(rows, lists, prefix="narrow_")},
-        "vendor_not_named_out": {"m1": instrument(rows, lists["vendor_not_named"]), "m2": any_flag(rows, lists, lists["vendor_not_named"])},
-        "refused_403_out": {"m1": instrument(rows, r403), "m2": any_flag(rows, lists, r403)},
-        "refused_any_out": {"m1": instrument(rows, r403 | r404), "m2": any_flag(rows, lists, r403 | r404)},
-        "supplied_out": {"m1": instrument(rows, lists["answer_supplied"]), "m2": any_flag(rows, lists, lists["flag_answer_supplied"])},
+        "abstracts_out": {"m1": instrument(rows, abstracts), "m2": any_flag(rows, abstracts)},
+        "narrow_flags": {"m2": any_flag(rows, prefix="narrow_")},
+        "first_round_both": {"m2": before["both"]},
+        "first_round_either": {"m2": before["either"]},
+        "content_only_out": {"m2": any_flag(rows, not_c1=lists["content_only_c1"], not_c2=lists["content_only_c2"])},
+        "vendor_not_named_out": {"m1": instrument(rows, lists["vendor_not_named"]), "m2": any_flag(rows, lists["vendor_not_named"])},
+        "refused_403_out": {"m1": instrument(rows, r403), "m2": any_flag(rows, r403)},
+        "refused_any_out": {"m1": instrument(rows, r403 | r404), "m2": any_flag(rows, r403 | r404)},
+        "supplied_out": {"m1": instrument(rows, lists["answer_supplied"]), "m2": any_flag(rows, lists["flag_answer_supplied"])},
         "off_site_not_a": {"m1": instrument(rows, not_a=lists["off_vendor_site"])},
-        "same_study_once": {"m2": any_flag(rows, lists, chapter)},
+        "same_study_once": {"m2": any_flag(rows, chapter)},
         "unretrieved_none_a": {"m1": share(a, n + missing)},
         "unretrieved_all_a": {"m1": share(a + missing, n + missing)},
     }
@@ -214,10 +222,13 @@ def conduct(rows, log):
     ks["gate"] = kappa([r["c1_e"] for r in rows], [r["c2_e"] for r in rows])
     ks["instrument"] = kappa([r["c1_instrument"] for r in both], [r["c2_instrument"] for r in both])
     r403, r404 = refused_then_found(log)
+    unsure = {r["key"] for r in rows if r["uncertain_by"]}
     return {"split_items": len(split), "ruled": len(ruled), "split_not_ruled": len(set(split) - done),
+            "ruled_narrow": sum(item.startswith("narrow_") for _, item in done),
+            "uncertain": len(unsure), "uncertain_ruled": len(unsure & {k for k, _ in done}),
             "short_reasons": sum(len(x[3].strip()) <= SHORT_REASON for x in ruled),
             "read_unchanged": len(read("data/discharged.csv")), "codes": quotations(rows, done),
-            "refused_403": len(r403), "refused_404": len(r404), "kappa": ks, "kappa_instrument_n": len(both),
+            "refused_403": len(r403), "refused_404": len(r404), "kappa": ks, "kappa_first_round": first_round(rows)["kappa"], "kappa_instrument_n": len(both),
             "third_party": {"either": sum("True" in t for t in third), "both": sum(t == ("True", "True") for t in third)}}
 
 
@@ -256,6 +267,7 @@ def build():
     return {"flow": flow(log), "main": main_table(rows, lists), "all": all_works(rows, lists), "checks": found,
             "single_range": single_range(found),
             "index": json.loads((ROOT / "v2/index_check.json").read_text(encoding="utf-8")),
+            "sessions": json.loads((ROOT / "v2/session_checks.json").read_text(encoding="utf-8")),
             "conduct": conduct(rows, log),
             "audit_lists": {k: len(v) for k, v in lists.items()}}
 
