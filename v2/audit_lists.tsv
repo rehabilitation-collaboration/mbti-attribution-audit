@@ -8,6 +8,9 @@ vendor_not_named	10_70088_1vfc7d04	The word form in the text is the ordinary phr
 reference_list_only	10_52522_ijngp_v1i3_1	The vendor appears in one entry of the reference list and nowhere else.
 reference_list_only	10_30574_ijsra_2024_11_1_0297	The vendor appears in one entry of the reference list, which the text does not cite.
 reference_list_only	10_32782_2519_884x_2025_57_8	The vendor appears in one entry of the reference list, cited only as a source of a figure.
+unnamed_lists_vendor_page	10_52522_ijngp_v1i3_1	Coded c-unnamed; one entry of the reference list is a page of the vendor.
+unnamed_lists_vendor_page	10_54254_2753_7064_7_20230899	Coded c-unnamed; entries 5 to 8 of the reference list are pages of the vendor, which the text also cites for type descriptions.
+unnamed_lists_vendor_page	10_32782_2519_884x_2025_57_8	Coded c-unnamed; one entry of the reference list is a page of the vendor.
 answer_supplied	10_1038_s41598_025_91361_w	Calibration record: its expected codes were in the protocol given to both coders.
 answer_supplied	10_1016_j_jand_2025_06_390	Its sentence was quoted in section 3.2 of the protocol, given to both coders, as an example of code (a).
 flag_answer_supplied	10_1016_j_jand_2025_06_390	Its sentence was quoted in section 3.2 of the protocol, with the remark that the work calls the vendor's test the MBTI.

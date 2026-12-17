@@ -7,8 +7,8 @@ Correction Notice on its first page, and `CORRECTIONS.md` lists every corrected 
 The first version is kept under the tag `v1.0-as-posted`.
 
 The study asks which instrument was used in journal articles that name the Myers-Briggs
-Type Indicator (MBTI) and contain a 16Personalities word form, and whether they named
-that instrument as the MBTI.
+Type Indicator (MBTI) and contain a 16Personalities word form. A count added after the
+results were known asks how many of them presented the vendor's test as the MBTI.
 
 ## Recount the results
 
@@ -50,8 +50,8 @@ first version, except that the contact address in `src/build_corpus.py` and
   works were never retrieved.
 - The protocol's change log says that C2 covers a quarter of the coded works. It covers 24
   of 61 (39%).
-- The change log calls the extension of C1 to the vendor's content the one amendment that raised a
-  rate. The same amendment also opened the list of words for C3 and let a flag rest on several
+- The change log calls the extension of the flags to the vendor's content the one amendment that
+  raised a rate. The same amendment also opened the list of words for C3 and let a flag rest on several
   sentences.
 - Section 9 of the protocol says that each coder received only the protocol and the full text. In
   the first round, claude-sonnet-5 opened its own codes of another work in 27 of 60 runs.

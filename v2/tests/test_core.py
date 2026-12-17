@@ -40,6 +40,8 @@ def test_listed_flags_were_set_in_the_published_table():
     lists, by = run.audit_lists(rows), {r["key"]: r for r in rows}
     for name, flag in (("content_only_c1", "c1"), ("content_only_c2", "c2"), ("jung_only_c2", "c2")):
         assert lists[name] and all(run.yes(by[k], flag + "_final") for k in lists[name]), name
+    unnamed = lists["unnamed_lists_vendor_page"]
+    assert unnamed and all(by[k]["instrument_sublabel"] == "c-unnamed" for k in unnamed)
 
 
 def test_first_round_agreement_equals_the_value_in_the_change_log():

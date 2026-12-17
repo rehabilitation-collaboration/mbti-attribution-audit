@@ -27,7 +27,7 @@ def table(header, rows):
 
 def table1(r):
     m = r["main"]
-    names = (("a", "The vendor's test; no published MBTI form identifiable"), ("b", "A published MBTI form"),
+    names = (("a", "The vendor's test"), ("b", "A published MBTI form"),
              ("c", "Another instrument, or one not identifiable"))
     rows = [[label, "%d" % m[c]["k"], "%.1f%% (%.1f-%.1f)" % tuple(100 * m[c][x] for x in ("p", "lo", "hi"))]
             for c, label in names]
@@ -42,8 +42,8 @@ def table2(r):
         ("reference_only_high", "The same: all three articles", "Planned; articles found in December 2026"),
         ("abstracts_out", "Conference abstracts left out", "Before coding"),
         ("narrow_flags", "Flags only where the work names the vendor", "After coding began"),
-        ("first_round_both", "First-round flags, before the rules were widened: set by both coders", audit),
-        ("first_round_either", "The same: set by either coder", audit),
+        ("first_round_both", "Works flagged in the first round, before the rules changed: by both coders", audit),
+        ("first_round_either", "The same: by at least one coder", audit),
         ("content_only_out", "Flags that rest only on the vendor's content not counted", audit),
         ("vendor_not_named_out", "Works that never name the vendor left out", audit),
         ("refused_403_out", "Works fetched elsewhere after a refusal (HTTP 403) left out", audit),
@@ -54,7 +54,7 @@ def table2(r):
         ("unretrieved_all_a", "The same, all the vendor's test", august),
     )
     labels = [(key, label, when.replace(" 2026", "\u00a02026")) for key, label, when in labels]  # month and year stay together
-    rows = [["Main analysis", "Planned; flag rules widened after coding began", cell(r["main"]["a"]), cell(r["all"]["any_flag"])]]
+    rows = [["Main analysis", "Planned; flag rules changed after coding began", cell(r["main"]["a"]), cell(r["all"]["any_flag"])]]
     rows += [[label, when, cell(c[key].get("m1")),
               cell(c[key].get("m2"), "not computed" if key.startswith("unretrieved") else "not affected")] for key, label, when in labels]
     return table(["Analysis", "When decided", "Vendor's test among journal articles", "Any of flags C1-C3 among coded works"], rows)

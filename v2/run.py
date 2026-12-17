@@ -141,9 +141,11 @@ def main_table(rows, lists):
         w = [r for r in m if r["instrument_final"] == code]
         out[code] = {**share(len(w), len(m)), **{f: sum(yes(r, f + "_final") for r in w) for f in C_FLAGS}}
     out["c_sublabels"] = dict(Counter(r["instrument_sublabel"] or "none" for r in m if r["instrument_final"] == "c"))
-    out["unnamed_vendor_in_references"] = sum(r["instrument_sublabel"] == "c-unnamed" and r["key"] in lists["reference_list_only"] for r in m)
+    out["unnamed_vendor_in_references"] = sum(r["instrument_sublabel"] == "c-unnamed" and r["key"] in lists["unnamed_lists_vendor_page"] for r in m)
     out["a_named_mbti"] = share(out["a"]["c1"], out["a"]["k"])
     in_a = [r for r in m if r["instrument_final"] == "a"]
+    old = {r["key"]: (yes(r, "c1_c1"), yes(r, "c1_c2")) for r in read("v2/first_round.csv")}
+    out["a_first_round_c1"] = {"both": sum(all(old[r["key"]]) for r in in_a), "either": sum(any(old[r["key"]]) for r in in_a)}
     out["a_content_only_c1"] = sum(r["key"] in lists["content_only_c1"] for r in in_a)
     rest = [r for r in in_a if not yes(r, "c1_final")]
     out["a_not_c1"] = {"n": len(rest), "c2": sum(yes(r, "c2_final") for r in rest),

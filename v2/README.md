@@ -9,11 +9,11 @@ from its output, `results/results.json`.
 - `data/classification.csv`, `data/fulltext_log.csv`, `data/adjudications.csv`,
   `data/discharged.csv`, `data/corpus.csv` and `data/query_log.json`, unchanged.
 - `audit_lists.tsv`: the works that the audit of December 2026 singled out, with the reason for
-  each. AI models drew up these lists in one reading of the retrieved texts or the published
-  quotations. No main count uses them.
+  each. AI models drew up these lists from the retrieved texts, the published quotations or the
+  protocol, without a second independent coding. The main counts do not use them.
 - `first_round.csv`: the flags C1 to C3 of both coders in the first round, before the rules were
   amended, taken from `data/classification.csv` at commit dff6394 of this repository.
-- `session_checks.json`: two counts from the records of the coding sessions, which are not
+- `session_checks.json`: counts from the records of the coding sessions, which are not
   published.
 - `index_check.json`: how many works that name the MBTI have searchable full text in OpenAlex,
   with both filters and the date.
@@ -47,10 +47,10 @@ one traces the MBTI to Jung alone (`jung_only_c2` in `audit_lists.tsv`).
 | `reference_only_low`, `reference_only_high` | articles that mention the vendor only in the reference list count as using its test (planned, S3; the three articles were found in the audit). Low: the one whose text neither cites the entry nor names another source for its form. High: all three |
 | `abstracts_out` | works whose retrieved text is a conference abstract are left out (S6, added before coding) |
 | `narrow_flags` | flags count only where the work names the vendor somewhere (S7, added after the first round of coding, present form after the second) |
-| `first_round_both`, `first_round_either` | the flags of the first round, set by both coders or by at least one, before the rules were amended and before any ruling |
+| `first_round_both`, `first_round_either` | the flags of the first round, works flagged by both coders or by at least one, before the rules were amended and before any ruling |
 | `content_only_out` | nine C1 flags and one C2 flag that rest only on the vendor's content do not count |
 | `vendor_not_named_out` | six works that never name the vendor are left out |
-| `refused_403_out`, `refused_any_out` | works fetched elsewhere after HTTP 403, or after 403 or 404, are left out |
+| `refused_403_out`, `refused_any_out` | works fetched elsewhere after HTTP 403, or after 403 or 404, are left out (the second is in `results.json` only) |
 | `supplied_out` | works whose answer the coders were given are left out: two for the instrument code, three for the flags |
 | `off_site_not_a` | three works in which people did not answer on the vendor's website do not count as using its test |
 | `same_study_once` | one study published as a chapter and as an article counts once |

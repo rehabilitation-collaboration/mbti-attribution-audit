@@ -49,6 +49,7 @@
   "reference_list_also_cited": 2,
   "reference_list_only": 3,
   "same_study": 2,
+  "unnamed_lists_vendor_page": 3,
   "vendor_not_named": 6
  },
  "checks": {
@@ -367,6 +368,10 @@
    "also_c1": 2,
    "n": 3
   },
+  "a_first_round_c1": {
+   "both": 13,
+   "either": 16
+  },
   "a_named_mbti": {
    "hi": 0.9044495567791988,
    "k": 13,
@@ -411,15 +416,17 @@
   "first_year": 2017,
   "last_year": 2026,
   "since_2022": 20,
-  "unnamed_vendor_in_references": 2,
+  "unnamed_vendor_in_references": 3,
   "vendor_not_named": 2
  },
  "sessions": {
   "checked_on": "2026-12-17",
   "first_round_runs_of_claude_sonnet_5_traced": 60,
+  "last_round_runs_that_opened_own_codes_of_another_work": 1,
   "minutes_from_the_tally_of_instrument_codes_to_the_first_amendment": 26,
   "of_these_opened_its_own_coding_file_of_another_work": 27,
-  "source": "session records of 19 August 2026, which are not published"
+  "source": "session records of 19 and 20 August 2026, which are not published",
+  "works_whose_repeated_runs_gave_different_answers": 3
  },
  "single_range": {
   "high": 0.7407407407407407,
