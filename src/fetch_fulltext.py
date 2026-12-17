@@ -39,7 +39,7 @@ from pdfminer.high_level import extract_text as pdf_text
 
 from build_corpus import VENUE_PRIORITY
 
-MAILTO = "shirai@reha3.jp"
+MAILTO = "rehabilitation.collaboration@gmail.com"
 UNPAYWALL = "https://api.unpaywall.org/v2/"
 UA = (
     "mbti-attribution-audit/1.0 "
