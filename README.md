@@ -33,6 +33,7 @@ python -I v2/paper/build.py
 | `data/adjudications.csv`, `data/discharged.csv` | the author's 31 rulings, and the 35 uncertain works left unchanged |
 | `data/agreement.csv` | agreement between the coders |
 | `data/corpus.csv`, `data/query_log.json`, `data/fulltext_log.csv` | records found, searches, and where each text was retrieved |
+| `data/gap_check.json` | the three searches for earlier audits of this question |
 | `data/coding_protocol.md`, `data/coder_brief*.md` | the protocol with its change log, and the instructions to the coders |
 | `src/`, `tests/`, `figures/`, `output/`, `manuscript.md` | scripts, tests, figures and text of the first version |
 | `provenance/` | address, date and checksum of third-party documents that are not redistributed |
@@ -49,6 +50,8 @@ first version, except that the contact address in `src/build_corpus.py` and
   works were never retrieved.
 - The protocol's change log says that C2 covers a quarter of the coded works. It covers 24
   of 61 (39%).
+- The entries of 20 and 22 August 2026 in the protocol's change log say that the distribution of
+  instrument codes had not been computed. A model had tallied it on 19 August 2026.
 - The searches used four word forms: `16personalities`, `16 Personalities`,
   `16personalities.com` and `NERIS Type Explorer`.
 

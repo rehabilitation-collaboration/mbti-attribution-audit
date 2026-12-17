@@ -37,6 +37,7 @@ ol li { overflow-wrap: anywhere; margin-bottom: 0.3em; }
 table { border-collapse: collapse; width: 100%; margin: 0.5em 0 1.2em; font-size: 9pt; line-height: 1.3; }
 tr { page-break-inside: avoid; }
 th, td { border: 1px solid #000; padding: 3px 5px; text-align: left; }
+td:nth-child(n+3) { white-space: nowrap; }  /* a share and its interval stay on one line */
 th { background-color: #f0f0f0; font-weight: bold; }
 img { display: block; max-width: 100%; margin: 0.5em auto 1.2em; }
 .keep { page-break-inside: avoid; }

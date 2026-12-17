@@ -31,30 +31,31 @@ def table1(r):
              ("c", "Another instrument, or one not identifiable"))
     rows = [[label, "%d" % m[c]["k"], "%.1f%% (%.1f-%.1f)" % tuple(100 * m[c][x] for x in ("p", "lo", "hi")), m[c]["c1"]]
             for c, label in names]
-    return table(["Instrument administered", "Works", "Share (95% CI)", "Named as the MBTI (flag C1)"], rows)
+    return table(["Instrument administered", "Works", "Share (95% CI)", "Named as the MBTI (C1)"], rows)
 
 
 def table2(r):
-    c = r["checks"]
+    c, audit, august = r["checks"], "December 2026, results known", "August 2026, results known"
     labels = (
-        ("conference_added", "Conference papers added (planned)"),
-        ("reference_only_low", "Vendor only in the reference list counted as its test, strict reading (planned)"),
-        ("reference_only_high", "The same, widest reading (planned)"),
-        ("abstracts_out", "Conference abstracts left out (planned)"),
-        ("narrow_flags", "Flags only where the vendor is named (added during coding)"),
-        ("vendor_not_named_out", "Works that never name the vendor left out (audit)"),
-        ("content_only_out", "Identity flags resting on the vendor's content alone not counted (audit)"),
-        ("refused_403_out", "Works fetched elsewhere after a refusal (403) left out (audit)"),
-        ("supplied_out", "Works whose expected code the coders were given left out (audit)"),
-        ("off_site_not_a", "Vendor's test given outside its site not counted (audit)"),
-        ("same_study_once", "One study published twice counted once (audit)"),
-        ("unretrieved_none_a", "All unretrieved journal articles eligible, none with the vendor's test"),
-        ("unretrieved_all_a", "All unretrieved journal articles eligible, all with the vendor's test"),
+        ("conference_added", "Conference papers added", "Planned"),
+        ("reference_only_low", "Vendor only in the reference list counted as its test: one article", "Planned; article found in December 2026"),
+        ("reference_only_high", "The same: all three articles", "Planned; articles found in December 2026"),
+        ("abstracts_out", "Conference abstracts left out", "Before coding"),
+        ("narrow_flags", "Flags only where the work names the vendor", "After the first round"),
+        ("vendor_not_named_out", "Works that never name the vendor left out", audit),
+        ("refused_403_out", "Works fetched elsewhere after a refusal (HTTP 403) left out", audit),
+        ("supplied_out", "Works whose answer the coders were given left out", audit),
+        ("off_site_not_a", "Vendor's test given outside its website not counted", audit),
+        ("same_study_once", "One study published twice counted once", audit),
+        ("unretrieved_none_a", "All unretrieved journal articles gave people an instrument, none the vendor's test", august),
+        ("unretrieved_all_a", "The same, all the vendor's test", august),
     )
-    rows = [["Main analysis", cell(r["main"]["a"]), cell(r["all"]["any_flag"])]]
-    rows += [[label, cell(c[key].get("m1")),
-              cell(c[key].get("m2"), "not computed" if key.startswith("unretrieved") else "not affected")] for key, label in labels]
-    return table(["Analysis", "Vendor's test among journal articles", "Any of flags C1-C3 among coded works"], rows)
+    labels = [(key, label, when.replace(" 2026", "\u00a02026")) for key, label, when in labels]  # month and year stay together
+    rows = [["Main analysis", "Planned; flags redefined in December\u00a02026", cell(r["main"]["a"]), cell(r["all"]["plain"])],
+            ["Flags as the first version counted them", "After the first round", "not affected", cell(r["all"]["first_version_flags"])]]
+    rows += [[label, when, cell(c[key].get("m1")),
+              cell(c[key].get("m2"), "not computed" if key.startswith("unretrieved") else "not affected")] for key, label, when in labels]
+    return table(["Analysis", "When decided", "Vendor's test among journal articles", "Any of flags C1-C3 among coded works"], rows)
 
 
 def figure1(r, path):

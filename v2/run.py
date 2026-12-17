@@ -8,7 +8,6 @@ Writes v2/results/results.json with unrounded values. Standard library only.
 Usage (from the repository root): python -I v2/run.py
 """
 import csv
-import itertools
 import json
 import math
 import re
@@ -95,12 +94,23 @@ def instrument(rows, drop=(), to_a=(), not_a=(), venues=(MAIN,)):
     return share(sum((r["instrument_final"] == "a" or r["key"] in to_a) and r["key"] not in not_a for r in m), len(m))
 
 
-def any_flag(rows, drop=(), not_c1=(), prefix=""):
-    """The share of coded works with at least one of C1-C3."""
+def plain_flags(row, lists, prefix=""):
+    """C1-C3 as the paper defines them. The published codes also set C1 where only the vendor's content is placed
+    under the MBTI's name, and C2 where a work that named the two as one traces the MBTI to Jung alone."""
+    return {"c1": yes(row, prefix + "c1_final") and row["key"] not in lists["content_only_c1"],
+            "c2": yes(row, prefix + "c2_final") and row["key"] not in lists["jung_only_c2"],
+            "c3": yes(row, prefix + "c3_final")}
+
+
+def any_flag(rows, lists, drop=(), prefix=""):
+    """The share of coded works with at least one of C1-C3 as the paper defines them."""
     m = [r for r in rows if r["key"] not in drop]
-    k = sum((yes(r, prefix + "c1_final") and r["key"] not in not_c1) or yes(r, prefix + "c2_final")
-            or yes(r, prefix + "c3_final") for r in m)
-    return share(k, len(m))
+    return share(sum(any(plain_flags(r, lists, prefix).values()) for r in m), len(m))
+
+
+def first_version_flags(rows):
+    """The same share with the published codes, as the first version counted it."""
+    return share(sum(any(yes(r, f + "_final") for f in C_FLAGS) for r in rows), len(rows))
 
 
 def flow(log):
@@ -122,20 +132,23 @@ def refused_then_found(log):
     return ({r["key"] for r in ok if "http_403" in r["note"]}, {r["key"] for r in ok if "http_404" in r["note"]})
 
 
-def main_table(rows):
+def main_table(rows, lists):
     m = [r for r in rows if r["work_venue_class"] == MAIN and r["e_final"] == "E1"]
     out, years = {}, year_of()
     for code in "abc":
         w = [r for r in m if r["instrument_final"] == code]
-        out[code] = {**share(len(w), len(m)), **{f: sum(yes(r, f + "_final") for r in w) for f in C_FLAGS},
-                     "states_distinction": sum(yes(r, "states_distinction_final") for r in w)}
+        out[code] = {**share(len(w), len(m)), **{f: sum(plain_flags(r, lists)[f] for r in w) for f in C_FLAGS}}
     out["c_sublabels"] = dict(Counter(r["instrument_sublabel"] or "none" for r in m if r["instrument_final"] == "c"))
-    out["a_named_mbti"] = {"k": out["a"]["c1"], "n": out["a"]["k"], "p": out["a"]["c1"] / out["a"]["k"]}
-    rest = [r for r in m if r["instrument_final"] == "a" and not yes(r, "c1_final")]
-    out["a_not_c1"] = {"n": len(rest), "c2": sum(yes(r, "c2_final") for r in rest),
-                       "c3_only": sum(yes(r, "c3_final") and not yes(r, "c2_final") for r in rest),
-                       "none": sum(yes(r, "c0_final") for r in rest)}
+    out["a_named_mbti"] = share(out["a"]["c1"], out["a"]["k"])
+    in_a = [(r, plain_flags(r, lists)) for r in m if r["instrument_final"] == "a"]
+    rest = [f for _, f in in_a if not f["c1"]]
+    out["a_not_c1"] = {"n": len(rest), "c2": sum(f["c2"] for f in rest), "c3_only": sum(f["c3"] and not f["c2"] for f in rest),
+                       "none": sum(not any(f.values()) for f in rest)}
+    noted = [f["c1"] for r, f in in_a if yes(r, "states_distinction_final")]
+    out["a_difference_noted"] = {"n": len(noted), "also_c1": sum(noted)}
     out["since_2022"] = sum(years[r["key"]] >= 2022 for r in m)
+    out["abstracts"] = sum(yes(r, "text_is_abstract") for r in m)
+    out["vendor_not_named"] = sum(r["key"] in lists["vendor_not_named"] for r in m)
     return out
 
 
@@ -148,16 +161,17 @@ def year_of():
 
 
 def all_works(rows, lists):
-    c2 = [r for r in rows if yes(r, "c2_final")]
+    plain = [plain_flags(r, lists) for r in rows]
     return {"gate": dict(Counter(r["e_final"] for r in rows)),
             "instrument": dict(Counter(r["instrument_final"] for r in rows if r["e_final"] == "E1")),
-            "flags": {f: sum(yes(r, f + "_final") for r in rows) for f in R_FLAGS + C_FLAGS},
-            "any_flag": any_flag(rows), "psychometrics": share(sum(yes(r, "r4_final") for r in rows), len(rows)),
-            "c2_from_jung_only": len(lists["jung_only_c2"]), "c2_from_mbti": len(c2) - len(lists["jung_only_c2"] & {r["key"] for r in c2})}
+            "plain": any_flag(rows, lists), "plain_flags": {f: sum(p[f] for p in plain) for f in C_FLAGS},
+            "first_version_flags": first_version_flags(rows),
+            "published_codes": {f: sum(yes(r, f + "_final") for r in rows) for f in R_FLAGS + C_FLAGS},
+            "psychometrics": share(sum(yes(r, "r4_final") for r in rows), len(rows))}
 
 
 def checks(rows, log, lists):
-    """Every check of how far the two planned measures move. The first four were planned; the rest follow the audit."""
+    """Every check of how far the two planned measures move; report.py says when each was decided."""
     r403, r404 = refused_then_found(log)
     abstracts = {r["key"] for r in rows if yes(r, "text_is_abstract")}
     chapter = {r["key"] for r in rows if r["key"] in lists["same_study"] and r["work_venue_class"] == "book_chapter"}
@@ -167,31 +181,17 @@ def checks(rows, log, lists):
         "conference_added": {"m1": instrument(rows, venues=(MAIN,) + CONFERENCE)},
         "reference_only_low": {"m1": instrument(rows, to_a=lists["reference_list_only"] - lists["reference_list_also_cited"])},
         "reference_only_high": {"m1": instrument(rows, to_a=lists["reference_list_only"])},
-        "abstracts_out": {"m1": instrument(rows, abstracts), "m2": any_flag(rows, abstracts)},
-        "narrow_flags": {"m2": any_flag(rows, prefix="narrow_")},
-        "vendor_not_named_out": {"m1": instrument(rows, lists["vendor_not_named"]), "m2": any_flag(rows, lists["vendor_not_named"])},
-        "content_only_out": {"m2": any_flag(rows, not_c1=lists["content_only_c1"])},
-        "refused_403_out": {"m1": instrument(rows, r403), "m2": any_flag(rows, r403)},
-        "refused_any_out": {"m1": instrument(rows, r403 | r404), "m2": any_flag(rows, r403 | r404)},
-        "supplied_out": {"m1": instrument(rows, lists["answer_supplied"]), "m2": any_flag(rows, lists["answer_supplied"])},
+        "abstracts_out": {"m1": instrument(rows, abstracts), "m2": any_flag(rows, lists, abstracts)},
+        "narrow_flags": {"m2": any_flag(rows, lists, prefix="narrow_")},
+        "vendor_not_named_out": {"m1": instrument(rows, lists["vendor_not_named"]), "m2": any_flag(rows, lists, lists["vendor_not_named"])},
+        "refused_403_out": {"m1": instrument(rows, r403), "m2": any_flag(rows, lists, r403)},
+        "refused_any_out": {"m1": instrument(rows, r403 | r404), "m2": any_flag(rows, lists, r403 | r404)},
+        "supplied_out": {"m1": instrument(rows, lists["answer_supplied"]), "m2": any_flag(rows, lists, lists["flag_answer_supplied"])},
         "off_site_not_a": {"m1": instrument(rows, not_a=lists["off_vendor_site"])},
-        "same_study_once": {"m2": any_flag(rows, chapter)},
+        "same_study_once": {"m2": any_flag(rows, lists, chapter)},
         "unretrieved_none_a": {"m1": share(a, n + missing)},
         "unretrieved_all_a": {"m1": share(a + missing, n + missing)},
     }
-
-
-def combined(rows, log, lists):
-    """The vendor's share under every combination of the six corrections that can move it."""
-    r403, r404 = refused_then_found(log)
-    drops = [lists["vendor_not_named"], r403, r404, lists["answer_supplied"]]
-    got = []
-    for use in itertools.product((False, True), repeat=6):
-        drop = set().union(*[d for d, u in zip(drops, use) if u])
-        got.append(instrument(rows, drop, lists["reference_list_only"] if use[4] else (),
-                              lists["off_vendor_site"] if use[5] else ()))
-    low, high = min(got, key=lambda s: s["p"]), max(got, key=lambda s: s["p"])
-    return {"combinations": len(got), "low": low, "high": high, "at_or_under_half": sum(s["p"] <= 0.5 for s in got)}
 
 
 def single_range(found):
@@ -222,25 +222,30 @@ def conduct(rows, log):
 
 
 def quotations(rows, ruled):
-    """Positive codes, and how many have a quotation in the published table. A C2 or C3 set by the author's ruling has
-    none: the quotation column holds the first coder's quotations, and that coder had not set the flag."""
-    total = quoted = 0
+    """Positive codes by kind, and how many have a quotation in the published table. A C2 or C3 set by the author's
+    ruling has none: the quotation column holds the first coder's quotations, and that coder had not set the flag."""
+    kinds = {}
+
+    def add(kind, quoted):
+        got = kinds.setdefault(kind, {"set": 0, "quoted": 0})
+        got["set"] += 1
+        got["quoted"] += bool(quoted)
+
     for r in rows:
-        total += 1
-        quoted += bool(r["quote_e"])
+        add("source", r["quote_e"])
         if r["e_final"] == "E1":
-            total += 1
-            quoted += bool(r["quote_instrument"])
+            add("instrument", r["quote_instrument"])
         for f in R_FLAGS + ["states_distinction"]:
             if yes(r, f + "_final"):
-                total += 1
-                quoted += bool(f in QUOTED and r[QUOTED[f]])
+                add(f if f in QUOTED else "other_vendor_uses", f in QUOTED and r[QUOTED[f]])
         for f in C_FLAGS:
             if yes(r, f + "_final"):
-                total += 1
-                quoted += bool(r["quote_conflation"]) and (r["key"], f) not in ruled
-        total += yes(r, "text_is_abstract")
-    return {"set": total, "quoted": quoted, "not_quoted": total - quoted}
+                add(f, r["quote_conflation"] and (r["key"], f) not in ruled)
+        if yes(r, "text_is_abstract"):
+            add("abstract", False)
+    total, quoted = sum(k["set"] for k in kinds.values()), sum(k["quoted"] for k in kinds.values())
+    return {"set": total, "quoted": quoted, "not_quoted": total - quoted,
+            "kinds": {k: {**v, "not_quoted": v["set"] - v["quoted"]} for k, v in kinds.items()}}
 
 
 def build():
@@ -248,10 +253,10 @@ def build():
     check_works(rows, log)
     lists = audit_lists(rows)
     found = checks(rows, log, lists)
-    return {"flow": flow(log), "main": main_table(rows), "all": all_works(rows, lists), "checks": found,
+    return {"flow": flow(log), "main": main_table(rows, lists), "all": all_works(rows, lists), "checks": found,
             "single_range": single_range(found),
             "index": json.loads((ROOT / "v2/index_check.json").read_text(encoding="utf-8")),
-            "combined": combined(rows, log, lists), "conduct": conduct(rows, log),
+            "conduct": conduct(rows, log),
             "audit_lists": {k: len(v) for k, v in lists.items()}}
 
 

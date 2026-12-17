@@ -10,8 +10,13 @@ reference_list_only	10_30574_ijsra_2024_11_1_0297	The vendor appears in one entr
 reference_list_only	10_32782_2519_884x_2025_57_8	The vendor appears in one entry of the reference list, cited only as a source of a figure.
 answer_supplied	10_1038_s41598_025_91361_w	Calibration record: its expected codes were in the protocol given to both coders.
 answer_supplied	10_1016_j_jand_2025_06_390	Its sentence was quoted in section 3.2 of the protocol, given to both coders, as an example of code (a).
+flag_answer_supplied	10_1038_s41598_025_91361_w	Calibration record: the protocol given to both coders listed its expected codes (flags left to be coded).
+flag_answer_supplied	10_1016_j_jand_2025_06_390	Its sentence was quoted in section 3.2 of the protocol, with the remark that the work calls the vendor's test the MBTI.
+flag_answer_supplied	10_4992_pacjpa_89_0_423	Calibration record: section 7 of the protocol listed C1 and C2 as its expected flags.
+flag_answer_supplied	10_3389_fncom_2026_1800284	Calibration record: section 7 of the protocol listed C1 and C3 as its expected flags.
 off_vendor_site	10_56855_ijcse_v3i1_896	The authors built a test with the same questions as the vendor's site.
 off_vendor_site	10_2196_60223	The NERIS Type Explorer was part of a questionnaire collected with Typeform.
+off_vendor_site	10_48017_dj_v10ispecial_3_3806	A printed questionnaire, revised after review by validators, was handed to the respondents.
 content_only_c1	10_3390_vetsci9080441	C1 rests only on the vendor's role groups, type names or A/T axis placed under the MBTI's name, not on naming the test.
 content_only_c1	10_1038_s41598_025_08804_7	C1 rests only on the vendor's role groups, type names or A/T axis placed under the MBTI's name, not on naming the test.
 content_only_c1	10_18653_v1_2023_findings_emnlp_84	C1 rests only on the vendor's role groups, type names or A/T axis placed under the MBTI's name, not on naming the test.
@@ -27,7 +32,7 @@ jung_only_c2	10_48550_arxiv_2309_05497	The quotations say only that the MBTI com
 jung_only_c2	10_4992_pacjpa_89_0_423	The quotations say only that the MBTI comes from Jung's theory; they name no descent from the MBTI, Myers or Briggs.
 jung_only_c2	10_1007_s10758_025_09931_w	The quotations say only that the MBTI comes from Jung's theory; they name no descent from the MBTI, Myers or Briggs.
 jung_only_c2	10_1186_s12903_026_08047_6	The quotations say only that the MBTI comes from Jung's theory; they name no descent from the MBTI, Myers or Briggs.
-same_study	10_35511_978_963_334_499_6_papp_vary_ronky	One study of the same 11 films by the same two authors, as a Hungarian chapter (2023) and an English article (2025).
-same_study	10_3390_businesses5020019	One study of the same 11 films by the same two authors, as a Hungarian chapter (2023) and an English article (2025).
+same_study	10_35511_978_963_334_499_6_papp_vary_ronky	One study of the same 11 films by the same two authors, as a Hungarian chapter (2024) and an English article (2025).
+same_study	10_3390_businesses5020019	One study of the same 11 films by the same two authors, as a Hungarian chapter (2024) and an English article (2025).
 reference_list_also_cited	10_30574_ijsra_2024_11_1_0297	Names another source for its form in the text; counted as (a) only under the widest reading.
 reference_list_also_cited	10_32782_2519_884x_2025_57_8	The text cites the entry as the source of a figure; counted as (a) only under the widest reading.
