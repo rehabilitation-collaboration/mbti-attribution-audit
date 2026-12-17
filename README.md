@@ -8,7 +8,8 @@ The first version is kept under the tag `v1.0-as-posted`.
 
 The study asks which instrument was used in journal articles that name the Myers-Briggs
 Type Indicator (MBTI) and contain a 16Personalities word form. A count added after the
-results were known asks how many of them presented the vendor's test as the MBTI.
+results were known asks how many of them presented the vendor's test or
+its content as the MBTI.
 
 ## Recount the results
 

@@ -1,5 +1,6 @@
 {
  "all": {
+  "abstract_only": 4,
   "any_flag": {
    "hi": 0.8181145610743403,
    "k": 44,
@@ -37,6 +38,10 @@
    "lo": 0.009037890398362391,
    "n": 61,
    "p": 0.03278688524590164
+  },
+  "psychometrics_first_round": {
+   "both": 5,
+   "either": 7
   }
  },
  "audit_lists": {

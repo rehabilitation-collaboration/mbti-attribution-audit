@@ -110,7 +110,9 @@ def first_round(rows):
     if sorted(r["key"] for r in old) != sorted(r["key"] for r in rows):
         raise ValueError("first_round.csv and classification.csv list different works")
     one, two = ([any(yes(r, f + c) for f in C_FLAGS) for r in old] for c in ("_c1", "_c2"))
-    return {"both": share(sum(a and b for a, b in zip(one, two)), len(old)),
+    r4 = [(yes(r, "r4_c1"), yes(r, "r4_c2")) for r in old]
+    return {"psychometrics": {"both": sum(all(x) for x in r4), "either": sum(any(x) for x in r4)},
+            "both": share(sum(a and b for a, b in zip(one, two)), len(old)),
             "either": share(sum(a or b for a, b in zip(one, two)), len(old)),
             "kappa": {f: kappa([r[f + "_c1"] for r in old], [r[f + "_c2"] for r in old]) for f in C_FLAGS}}
 
@@ -172,6 +174,8 @@ def all_works(rows, lists):
     return {"gate": dict(Counter(r["e_final"] for r in rows)),
             "instrument": dict(Counter(r["instrument_final"] for r in rows if r["e_final"] == "E1")),
             "any_flag": any_flag(rows), "flags": {f: sum(yes(r, f + "_final") for r in rows) for f in R_FLAGS + C_FLAGS},
+            "psychometrics_first_round": first_round(rows)["psychometrics"],
+            "abstract_only": sum(yes(r, "text_is_abstract") for r in rows),
             "psychometrics": share(sum(yes(r, "r4_final") for r in rows), len(rows)),
             "c2_from_jung_only": len(lists["jung_only_c2"])}
 

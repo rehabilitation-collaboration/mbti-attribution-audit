@@ -49,6 +49,7 @@ def test_first_round_agreement_equals_the_value_in_the_change_log():
     log = (run.ROOT / "data/coding_protocol.md").read_text(encoding="utf-8")
     assert "C2 at %.2f is" % got["kappa"]["c2"] in log, got["kappa"]
     assert got["both"]["k"] <= got["either"]["k"]
+    assert 0 < got["psychometrics"]["both"] <= got["psychometrics"]["either"]
 
 
 def test_agreement_equals_the_first_version_apart_from_rounding():
