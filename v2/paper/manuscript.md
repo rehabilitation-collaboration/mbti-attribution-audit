@@ -8,7 +8,7 @@ Corresponding author: Mizuki Shirai, rehabilitation.collaboration@gmail.com. ORC
 
 ## Correction Notice
 
-Date of this notice: 18 December 2026.
+Date of this notice: 24 December 2026.
 
 This version corrects the one posted on SSRN on 29 August 2026 (abstract 7362820). The main counts are unchanged. The 16Personalities test was used in 17 of 27 journal articles, and 13 of the 17 presented the test or its content as the MBTI.
 
