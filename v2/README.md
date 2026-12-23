@@ -2,7 +2,7 @@
 
 No work was added, recoded or ruled on again. `run.py` recounts the results from the data
 published with the first version. The tables, the figure and the numbers in the text are made
-from its output, `results/results.json`.
+from its output, `results/results.json`. Table 3 is typed in `report.py` from the protocol.
 
 ## Inputs
 

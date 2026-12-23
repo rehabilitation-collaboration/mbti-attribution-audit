@@ -143,7 +143,7 @@ A name alone often did not identify the instrument in these articles. A checklis
 
 [[Table 2: ../results/table2.md]]
 
-**Table 3.** Answers that the protocol gave the coders before coding.
+**Table 3.** Answers that the protocol gave the coders before coding. Answers on flags that are not reported here are left out.
 
 [[Table 3: ../results/table3.md]]
 
