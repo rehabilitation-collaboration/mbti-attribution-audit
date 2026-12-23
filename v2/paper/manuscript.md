@@ -24,7 +24,7 @@ End of Notice.
 
 Background: The Myers-Briggs Type Indicator (MBTI) is a published, licensed instrument. The free website 16Personalities returns similar codes. Its operator (the vendor) says not to treat the two tests as interchangeable.
 
-Methods: We searched OpenAlex and Europe PMC on 19 August 2026 for works from 2015 with MBTI in title or abstract and 16 Personalities or NERIS Type Explorer in full text. Two language models coded retrieved works containing either name; the author settled most disagreements.
+Methods: We searched OpenAlex and Europe PMC on 19 August 2026 for works from 2015 with MBTI in title or abstract and 16 Personalities or NERIS Type Explorer in full text. Two language models coded retrieved works containing either phrase; the author settled most disagreements.
 
 Results: Of 99 works, 61 were coded; 27 were journal articles giving people an instrument. The vendor's test was used in 17 (63.0%, 95% CI 44.2 to 78.5), a published MBTI form in 1, and another or unidentifiable instrument in 9. If all 14 unretrieved journal articles had given people an instrument, none the vendor's test, the share would be 41.5%. In an unplanned count, 13 of the 17 presented the test or its content as the MBTI. Of coded works, 44 (72.1%) presented the test or its content as the MBTI, as derived from it, or as having a published instrument's standing, and 2 (3.3%) cited the vendor for a psychometric figure. The rules for these three counts changed during coding.
 
@@ -60,9 +60,9 @@ Three flags recorded what any coded work said about the vendor's test and conten
 
 Two language models from Anthropic, claude-sonnet-5 and claude-opus-5, coded each work in a separate run from the protocol and the full text. In the runs that we could trace, neither opened the other's codes. However, claude-sonnet-5 opened its own codes of another work in 27 of 60 such runs in the first round and in 1 run of the last.
 
-The protocol, written by claude-opus-5 on the author's instruction, gave the coders some answers in advance. Two concern articles in the main analysis. One is [3], with expected codes that included the flag for psychometric figures. The other was quoted as an example of code (a), with the remark that it calls the test the MBTI. The remaining answers were expected codes for two more works, the data source of two, and that two were conference abstracts. Table 2 shows the results without the works whose instrument code or flags had been given.
+The protocol was written by claude-opus-5 on the author's instruction. It gave the coders some answers in advance, for six works (Table 3). Table 2 shows the results without the works whose instrument code, or whose answer on C1 to C3, had been given.
 
-The rules changed while coding was under way. After the first round, when agreement on the flags was low, claude-opus-5 proposed two amendments, on 19 and 20 August 2026, and the author approved both. Some of their examples are phrases from coded works. They extended C1 to C3 to the vendor's content, opened the list of words for C3 and let a flag rest on several sentences. They also set limits: C2 needs a statement of origin, popularity does not count for C3, and C2 and C3 do not follow from C1 when C1 rests only on the vendor's content. The flag for psychometric figures, which had covered any citation as evidence of reliability or validity, was narrowed. After each amendment both coders set C1 to C3 again for all works. The codes for data source and instrument were kept. The session that wrote the first amendment had tallied the instrument codes 26 minutes earlier. The author knew that this tally existed, but not what it showed. Section 12 of the protocol records the changes; the README corrects some of its statements.
+The rules changed while coding was under way. After the first round, when agreement on the flags was low, claude-opus-5 proposed two amendments, on 19 and 20 August 2026, and the author approved both. They extended C1 to C3 to the vendor's content, opened the list of words for C3 and let a flag rest on several sentences. They also set limits: C2 needs a statement of origin, popularity does not count for C3, and C2 and C3 do not follow from C1 when C1 rests only on the vendor's content. The flag for psychometric figures, which had covered any citation as evidence of reliability or validity, was narrowed. Some examples in the amended rules are phrases from coded works. After each amendment both coders set C1 to C3 again for all works. The codes for data source and instrument were kept. The session that wrote the first amendment had tallied the instrument codes 26 minutes earlier. The author knew that this tally existed, but not what it showed. Section 12 of the protocol records the changes; the README corrects some of its statements.
 
 Some works were given to the same coder more than once. In 3 of those found in the session records the answers differed, and the last run was kept.
 
@@ -82,7 +82,7 @@ Two more analyses were decided later. Leaving out works retrieved only as an abs
 
 We added the other checks in Table 2 with the results known, the two on unretrieved articles in August 2026 and the rest in December 2026. Two of the December checks count the flags of the first round, before any rule change or ruling. One uses the download log. The others use lists that AI models drew up from the texts, quotations or protocol, without a second independent coding.
 
-One of these lists goes beyond the planned rule on reference lists. It holds three articles coded (c) that do name an instrument but have the vendor in the reference list. Table 2 first counts as (a) the one that neither cites that entry in its text nor names another source, and then all three.
+One of these lists holds three articles coded (c) that name an instrument and mention the vendor nowhere but in the reference list. The planned rule on reference lists did not cover them. Table 2 first counts as (a) the one that neither cites that entry in its text nor names another source, and then all three.
 
 This version recomputes the main counts from the published table. No work was added, recoded or ruled on again. The report follows the STROBE statement where it applies to documents [5].
 
@@ -142,6 +142,10 @@ A name alone often did not identify the instrument in these articles. A checklis
 **Table 2.** How far two shares move when one choice is changed. They are given with Wilson 95% confidence intervals, and flags C1 to C3 are defined in Methods.
 
 [[Table 2: ../results/table2.md]]
+
+**Table 3.** Answers that the protocol gave the coders before coding.
+
+[[Table 3: ../results/table3.md]]
 
 **Figure 1.** Flow of works from the searches to the main analysis.
 
